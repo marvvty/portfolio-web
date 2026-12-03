@@ -1,0 +1,64 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  scroll-margin-top: $scroll-offset;
+}
+
+.hero {
+  flex: 1;
+  justify-content: space-between;
+  gap: $space-6;
+  padding: clamp(1.25rem, 0.8rem + 2vw, 2.25rem);
+  border-radius: $radius-xl;
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-6;
+  }
+
+  &__identity {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    min-width: 0;
+  }
+
+  &__handle {
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    color: $text-dim;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-size: $font-size-display;
+    font-weight: $font-weight-bold;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  &__role {
+    font-size: $font-size-lg;
+    color: $text-muted;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    list-style: none;
+  }
+
+  &__summary {
+    max-width: 46rem;
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.1875rem);
+    line-height: 1.6;
+    color: $text-soft;
+    text-wrap: pretty;
+  }
+}

@@ -1,0 +1,16 @@
+<mk-card class="hero" tone="violet">
+  <div class="hero__head">
+    <mk-avatar [initials]="profile.initials" [label]="profile.name" />
+    <div class="hero__identity">
+      <p class="hero__handle">{{ profile.handle }}</p>
+      <h1 class="hero__title" id="hero-title">{{ profile.name }}</h1>
+      <p class="hero__role">{{ profile.role }}</p>
+      <ul class="hero__tags">
+        @for (tag of tags; track tag.label) {
+          <li><mk-tag [label]="tag.label" [tone]="tag.tone" /></li>
+        }
+      </ul>
+    </div>
+  </div>
+  <p class="hero__summary">{{ profile.summary }}</p>
+</mk-card>

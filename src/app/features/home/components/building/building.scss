@@ -1,0 +1,56 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+}
+
+mk-card {
+  flex: 1;
+  gap: $space-3;
+}
+
+.building {
+  &__label {
+    @include mono-label;
+  }
+
+  &__body {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+  }
+
+  &__mark {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: $radius-sm;
+    background: linear-gradient(135deg, $red, $accent-deep);
+    font-family: $font-heading;
+    font-size: 1.125rem;
+    font-weight: $font-weight-bold;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    line-height: 1.3;
+  }
+
+  &__company {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    color: $green;
+  }
+}

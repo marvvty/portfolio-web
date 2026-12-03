@@ -1,0 +1,15 @@
+<mk-card tone="violet">
+  <h2 class="local-time__label">Local time</h2>
+  <time
+    class="local-time__clock"
+    [attr.datetime]="time()"
+    [attr.aria-label]="time()"
+  >
+    <span>{{ parts()?.hours ?? '--' }}</span><span
+      class="local-time__colon"
+      aria-hidden="true"
+      >:</span
+    ><span>{{ parts()?.minutes ?? '--' }}</span>
+  </time>
+  <p class="local-time__place">{{ location }}</p>
+</mk-card>

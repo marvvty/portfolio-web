@@ -1,0 +1,10 @@
+@for (card of cards; track card.id) {
+  <mk-card [tone]="card.tone">
+    <h2 class="values__title">{{ card.title }}</h2>
+    <ul class="values__list">
+      @for (point of card.points; track point) {
+        <li>{{ point }}</li>
+      }
+    </ul>
+  </mk-card>
+}

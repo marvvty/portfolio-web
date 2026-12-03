@@ -1,0 +1,45 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+}
+
+mk-card {
+  flex: 1;
+  gap: $space-3;
+}
+
+.local-time {
+  &__label {
+    @include mono-label;
+  }
+
+  &__clock {
+    font-family: $font-heading;
+    font-size: $font-size-clock;
+    font-weight: $font-weight-medium;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__colon {
+    color: $accent;
+    animation: local-time-blink 1s steps(1) infinite;
+
+    @include reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__place {
+    font-size: $font-size-md;
+    color: $text-muted;
+  }
+}
+
+@keyframes local-time-blink {
+  50% {
+    opacity: 0;
+  }
+}
