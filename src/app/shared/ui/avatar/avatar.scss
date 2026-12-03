@@ -1,0 +1,55 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+:host {
+  --avatar-size: clamp(5.5rem, 4rem + 6vw, 7rem);
+
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+}
+
+.avatar {
+  &__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, $red, $accent, $blue, $red);
+    box-shadow: 0 0 40px rgba($accent, 0.33);
+    animation: avatar-spin 6s linear infinite;
+
+    @include reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__face {
+    position: absolute;
+    inset: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: repeating-linear-gradient(
+      45deg,
+      $pattern-a 0 5px,
+      $pattern-b 5px 10px
+    );
+    box-shadow: inset 0 0 0 3px $surface-solid;
+  }
+
+  &__initials {
+    font-family: $font-heading;
+    font-size: calc(var(--avatar-size) * 0.27);
+    font-weight: $font-weight-bold;
+    color: $accent-soft;
+  }
+}
+
+@keyframes avatar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
