@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { FooterLink } from '@layout/models/link.model';
 
 @Component({
-  selector: 'mk-footer',
+  selector: 'pw-footer',
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
 })

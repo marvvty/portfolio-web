@@ -28,11 +28,11 @@ module.exports = defineConfig([
       ],
       '@angular-eslint/directive-selector': [
         'error',
-        { type: 'attribute', prefix: 'mk', style: 'camelCase' },
+        { type: 'attribute', prefix: 'pw', style: 'camelCase' },
       ],
       '@angular-eslint/component-selector': [
         'error',
-        { type: 'element', prefix: 'mk', style: 'kebab-case' },
+        { type: 'element', prefix: 'pw', style: 'kebab-case' },
       ],
     },
   },

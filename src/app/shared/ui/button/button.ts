@@ -3,7 +3,7 @@ import { Component, input, output } from '@angular/core';
 export type ButtonVariant = 'primary' | 'outline';
 
 @Component({
-  selector: 'mk-button',
+  selector: 'pw-button',
   templateUrl: './button.html',
   styleUrl: './button.scss',
 })

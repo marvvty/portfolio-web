@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 
 @Component({
-  selector: 'mk-avatar',
+  selector: 'pw-avatar',
   templateUrl: './avatar.html',
   styleUrl: './avatar.scss',
   host: { role: 'img', '[attr.aria-label]': 'label()' },
