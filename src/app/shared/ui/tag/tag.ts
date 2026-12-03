@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { Tone } from '@shared/ui/tone';
 
 @Component({
-  selector: 'mk-tag',
+  selector: 'pw-tag',
   templateUrl: './tag.html',
   styleUrl: './tag.scss',
   host: {

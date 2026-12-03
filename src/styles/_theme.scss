@@ -6,8 +6,6 @@ $surface: rgba(20, 18, 28, 0.72);
 $surface-solid: #14121c;
 $pattern-a: #1f1c2b;
 $pattern-b: #262236;
-$pattern-case-a: #1a1824;
-$pattern-case-b: #201d2c;
 
 // Text
 $text: #ecebf3;
@@ -25,7 +23,6 @@ $accent-deep: #7c3aed;
 $red: #dd0031;
 $red-soft: #ff8fa6;
 $blue: #60a5fa;
-$yellow: #facc15;
 $green: #4ade80;
 $error: #ff8fa6;
 
@@ -43,7 +40,6 @@ $space-3: clamp(0.5rem, 0.4rem + 0.4vw, 0.75rem);
 $space-4: clamp(0.75rem, 0.6rem + 0.6vw, 1rem);
 $space-5: clamp(1rem, 0.8rem + 0.9vw, 1.5rem);
 $space-6: clamp(1.25rem, 0.9rem + 1.4vw, 2rem);
-$space-7: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
 $space-page: clamp(1rem, 0.4rem + 3vw, 3rem);
 $card-padding: clamp(1rem, 0.7rem + 1.5vw, 1.75rem);
 
@@ -73,6 +69,3 @@ $font-weight-regular: 400;
 $font-weight-medium: 500;
 $font-weight-semibold: 600;
 $font-weight-bold: 700;
-
-// Motion
-$ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

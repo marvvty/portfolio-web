@@ -1,1 +1,1 @@
-export type Tone = 'violet' | 'red' | 'blue' | 'yellow' | 'green' | 'neutral';
+export type Tone = 'violet' | 'red' | 'blue' | 'neutral';

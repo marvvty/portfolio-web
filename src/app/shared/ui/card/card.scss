@@ -1,38 +1,22 @@
 @use 'theme' as *;
-
-$tints: (
-  'violet': $accent,
-  'red': $red,
-  'blue': $blue,
-  'yellow': $yellow,
-  'green': $green,
-  'neutral': $white,
-);
+@use 'mixins' as *;
 
 :host {
   display: flex;
   flex-direction: column;
   gap: $space-4;
   min-width: 0;
+
+  @include glass-surface;
+
   padding: $card-padding;
-  border: 1px solid rgba($white, 0.09);
-  border-radius: $radius-lg;
-  background:
-    radial-gradient(
-      22rem circle at var(--glow-x, 50%) var(--glow-y, 0%),
-      var(--card-tint, #{rgba($accent, 0.13)}),
-      transparent 60%
-    ),
-    $surface;
-  backdrop-filter: blur(20px);
-}
+  transition: border-color 0.2s ease;
 
-@each $name, $color in $tints {
-  :host([data-tone='#{$name}']) {
-    --card-tint: #{rgba($color, 0.13)};
+  &:hover {
+    border-color: rgba($white, 0.18);
+  }
 
-    @if $name == 'neutral' {
-      --card-tint: #{rgba($color, 0.06)};
-    }
+  @include reduced-motion {
+    transition: none;
   }
 }

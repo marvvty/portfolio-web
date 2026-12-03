@@ -1,14 +1,8 @@
-import { Component, input } from '@angular/core';
-import { Tone } from '@shared/ui/tone';
-import { Glow } from '@shared/ui/glow/glow';
+import { Component } from '@angular/core';
 
 @Component({
-  selector: 'mk-card',
+  selector: 'pw-card',
   templateUrl: './card.html',
   styleUrl: './card.scss',
-  hostDirectives: [Glow],
-  host: { '[attr.data-tone]': 'tone()' },
 })
-export class Card {
-  readonly tone = input<Tone>('violet');
-}
+export class Card {}
