@@ -1,0 +1,13 @@
+<footer class="footer">
+  <span>© {{ year }} {{ name() }} · Angular 22</span>
+  <nav class="footer__links" aria-label="Profiles">
+    @for (link of links(); track link.label) {
+      <a
+        [href]="link.href"
+        [attr.target]="link.external ? '_blank' : null"
+        [attr.rel]="link.external ? 'noopener noreferrer' : null"
+        >{{ link.label }}</a
+      >
+    }
+  </nav>
+</footer>

@@ -1,0 +1,32 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $space-3 $space-5;
+  padding-block: $space-5;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $text-dim;
+
+  &__links {
+    display: flex;
+    gap: $space-5;
+  }
+
+  a {
+    border-radius: 0.25rem;
+
+    @include focus-ring;
+
+    &:hover {
+      color: $accent-soft;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<header class="header">
+  <span class="header__handle">{{ handle() }}</span>
+  <nav class="header__nav" aria-label="Primary">
+    @for (link of links(); track link.id) {
+      <a
+        class="header__link"
+        [class.header__link--active]="active() === link.id"
+        [href]="'#' + link.id"
+        (click)="select(link.id)"
+        [attr.aria-current]="active() === link.id ? 'location' : null"
+      >
+        {{ link.label }}
+      </a>
+    }
+  </nav>
+  <span class="header__zone">{{ zone() }}</span>
+</header>
