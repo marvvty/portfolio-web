@@ -1,0 +1,70 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Expected class selector \"%s\" to follow BEM (block__element--modifier)"
+      }
+    ],
+    "selector-pseudo-element-no-unknown": [
+      true,
+      {
+        "ignorePseudoElements": ["ng-deep"]
+      }
+    ],
+    "value-keyword-case": [
+      "lower",
+      {
+        "camelCaseSvgKeywords": true,
+        "ignoreProperties": ["/^\\$font-/"]
+      }
+    ],
+    "property-no-vendor-prefix": [
+      true,
+      {
+        "ignoreProperties": ["/text-size-adjust/"]
+      }
+    ],
+    "number-max-precision": 5,
+    "no-empty-source": null,
+    "scss/at-extend-no-missing-placeholder": null,
+    "media-feature-range-notation": "prefix",
+    "color-function-notation": "legacy",
+    "color-function-alias-notation": null,
+    "alpha-value-notation": "number",
+    "color-no-hex": [
+      true,
+      {
+        "severity": "warning",
+        "message": "Use a color token from _theme.scss instead of a hard-coded color"
+      }
+    ],
+    "color-named": [
+      "never",
+      {
+        "severity": "warning",
+        "message": "Use a color token from _theme.scss instead of a hard-coded color"
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/.*/": ["/(rgba?|hsla?)\\(\\s*[\\d.]/"]
+      },
+      {
+        "severity": "warning",
+        "message": "Use a color token from _theme.scss instead of a hard-coded color"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/_theme.scss"],
+      "rules": {
+        "color-no-hex": null,
+        "color-named": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    }
+  ]
+}
