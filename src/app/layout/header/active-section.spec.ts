@@ -1,63 +1,126 @@
-import { createActiveSection } from './active-section.testing';
+import { DOCUMENT } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { ActiveSection } from './active-section';
+
+const IDS = ['spec-top', 'spec-experience', 'spec-highlights', 'spec-contact'];
+const PAGE_TOPS = [0, 800, 1800, 2800];
+const PAGE_HEIGHT = 3000;
+const VIEWPORT = 900;
+
+function setup() {
+  vi.useFakeTimers();
+  TestBed.configureTestingModule({ providers: [ActiveSection] });
+  const service = TestBed.inject(ActiveSection);
+  const document = TestBed.inject(DOCUMENT);
+  const cleanups: (() => void)[] = [];
+  let scrollY = 0;
+
+  const define = (target: object, name: string, get: () => number) => {
+    const original = Object.getOwnPropertyDescriptor(target, name);
+    Object.defineProperty(target, name, { configurable: true, get });
+    cleanups.push(() => {
+      if (original) Object.defineProperty(target, name, original);
+      else delete (target as Record<string, unknown>)[name];
+    });
+  };
+  define(window, 'innerHeight', () => VIEWPORT);
+  define(window, 'scrollY', () => scrollY);
+  define(document.documentElement, 'scrollHeight', () => PAGE_HEIGHT);
+
+  IDS.forEach((id, index) => {
+    const element = document.createElement('div');
+    element.id = id;
+    element.getBoundingClientRect = () =>
+      ({ top: PAGE_TOPS[index] - scrollY }) as DOMRect;
+    document.body.appendChild(element);
+    cleanups.push(() => element.remove());
+  });
+
+  service.observe(IDS);
+
+  return {
+    active: () => service.id(),
+    scrollTo: (y: number) => {
+      scrollY = y;
+      window.dispatchEvent(new Event('scroll'));
+      vi.advanceTimersByTime(50);
+    },
+    click: (id: string) => service.pin(id),
+    dispatch: (event: Event) => window.dispatchEvent(event),
+    cleanup: () => {
+      cleanups.reverse().forEach((restore) => restore());
+      vi.useRealTimers();
+    },
+  };
+}
 
 describe('ActiveSection', () => {
-  let section: ReturnType<typeof createActiveSection>;
+  let page: ReturnType<typeof setup>;
 
-  beforeEach(() => {
-    section = createActiveSection();
-    section.start();
-  });
-  afterEach(() => section.destroy());
+  beforeEach(() => (page = setup()));
+  afterEach(() => page.cleanup());
 
   it('starts on the top of the page', () => {
-    expect(section.active).toBe('spec-top');
+    expect(page.active()).toBe('spec-top');
   });
 
   it('follows the section under the reading line while scrolling', () => {
-    section.scrollTo(700);
-    expect(section.active).toBe('spec-experience');
+    page.scrollTo(700);
+    expect(page.active()).toBe('spec-experience');
 
-    section.scrollTo(1600);
-    expect(section.active).toBe('spec-highlights');
+    page.scrollTo(1600);
+    expect(page.active()).toBe('spec-highlights');
   });
 
   it('reaches the last section at the bottom although it never gets near the line', () => {
-    section.scrollTo(2100);
-    expect(section.active).toBe('spec-contact');
+    page.scrollTo(2100);
+    expect(page.active()).toBe('spec-contact');
   });
 
   it('returns to the top after an instant jump', () => {
-    section.scrollTo(2100);
-    section.scrollTo(0);
-    expect(section.active).toBe('spec-top');
+    page.scrollTo(2100);
+    page.scrollTo(0);
+    expect(page.active()).toBe('spec-top');
   });
 
   it('keeps a clicked link active while the page scrolls to it', () => {
-    section.click('spec-highlights');
-    section.scrollTo(2100);
+    page.click('spec-highlights');
+    page.scrollTo(2100);
 
-    expect(section.active).toBe('spec-highlights');
+    expect(page.active()).toBe('spec-highlights');
   });
 
-  it.each([['wheel'], ['key']])(
-    'follows the page again after the reader scrolls by %s',
-    (input) => {
-      section.click('spec-highlights');
-      section.scrollTo(2100);
+  it.each([
+    ['wheel', new Event('wheel')],
+    ['touch', new Event('touchmove')],
+    ['pointer press', new Event('pointerdown')],
+    ['page key', new KeyboardEvent('keydown', { key: 'PageDown' })],
+  ])('follows the page again after a %s', (_name, event) => {
+    page.click('spec-highlights');
+    page.scrollTo(2100);
 
-      if (input === 'wheel') section.wheel();
-      else section.press('PageDown');
-      section.scrollTo(2101);
+    page.dispatch(event);
+    page.scrollTo(2101);
 
-      expect(section.active).toBe('spec-contact');
-    },
-  );
+    expect(page.active()).toBe('spec-contact');
+  });
+
+  it('releases the clicked link when the scroll ends without changing it', () => {
+    page.click('spec-highlights');
+    page.scrollTo(2100);
+
+    page.dispatch(new Event('scrollend'));
+    expect(page.active()).toBe('spec-highlights');
+
+    page.scrollTo(2101);
+    expect(page.active()).toBe('spec-contact');
+  });
 
   it('ignores keys that do not scroll', () => {
-    section.click('spec-highlights');
-    section.press('a');
-    section.scrollTo(2100);
+    page.click('spec-highlights');
+    page.dispatch(new KeyboardEvent('keydown', { key: 'a' }));
+    page.scrollTo(2100);
 
-    expect(section.active).toBe('spec-highlights');
+    expect(page.active()).toBe('spec-highlights');
   });
 });

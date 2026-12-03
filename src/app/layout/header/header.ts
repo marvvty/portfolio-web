@@ -3,7 +3,7 @@ import { NavLink } from '@layout/models/link.model';
 import { ActiveSection } from './active-section';
 
 @Component({
-  selector: 'mk-header',
+  selector: 'pw-header',
   templateUrl: './header.html',
   styleUrl: './header.scss',
   providers: [ActiveSection],

@@ -56,6 +56,8 @@ export class ActiveSection {
 
     merge(
       fromEvent(view, 'wheel', { passive: true }),
+      fromEvent(view, 'pointerdown'),
+      fromEvent(view, 'scrollend'),
       fromEvent(view, 'touchmove', { passive: true }),
       fromEvent<KeyboardEvent>(view, 'keydown').pipe(
         filter((event) => SCROLL_KEYS.has(event.key)),
