@@ -1,0 +1,102 @@
+@use 'sass:map';
+@use 'theme' as *;
+
+$breakpoints: (
+  sm: $bp-sm,
+  md: $bp-md,
+  lg: $bp-lg,
+  xl: $bp-xl,
+);
+
+@mixin below($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Available: #{map.keys($breakpoints)}.";
+  }
+
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin above($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Available: #{map.keys($breakpoints)}.";
+  }
+
+  @media (min-width: map.get($breakpoints, $name) + 1px) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin focus-ring($color: $accent-soft, $offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: $offset;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin mono-label {
+  font-family: $font-mono;
+  font-size: $font-size-label;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $text-dim;
+}
+
+@mixin card-heading {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: $font-size-title;
+  font-weight: $font-weight-medium;
+}
+
+@mixin glass-surface($radius: $radius-lg) {
+  border: 1px solid rgba($white, 0.09);
+  border-radius: $radius;
+  background: $surface;
+  backdrop-filter: blur(20px);
+}
+
+@mixin arrow-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: $font-size-md;
+  line-height: 1.5;
+  color: $text-soft;
+
+  > li {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
+    gap: $space-2;
+
+    &::before {
+      content: '→';
+      color: $accent;
+    }
+  }
+}

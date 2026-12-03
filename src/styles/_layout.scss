@@ -1,0 +1,8 @@
+@use 'theme' as *;
+
+.container {
+  width: 100%;
+  max-width: calc(#{$container} + 2 * #{$space-page});
+  margin-inline: auto;
+  padding-inline: $space-page;
+}

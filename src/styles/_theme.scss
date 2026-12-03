@@ -1,0 +1,78 @@
+// The only file that may hold raw colors. Everything else uses these tokens.
+
+// Surfaces
+$bg: #08070b;
+$surface: rgba(20, 18, 28, 0.72);
+$surface-solid: #14121c;
+$pattern-a: #1f1c2b;
+$pattern-b: #262236;
+$pattern-case-a: #1a1824;
+$pattern-case-b: #201d2c;
+
+// Text
+$text: #ecebf3;
+$text-soft: #cfcde0;
+$text-muted: #b9b6cc;
+$text-subtle: #9d9ab0;
+$text-dim: #8e8ba3;
+$white: #fff;
+$black: #000;
+
+// Accents
+$accent: #a78bfa;
+$accent-soft: #c4b5fd;
+$accent-deep: #7c3aed;
+$red: #dd0031;
+$red-soft: #ff8fa6;
+$blue: #60a5fa;
+$yellow: #facc15;
+$green: #4ade80;
+$error: #ff8fa6;
+
+// Radius
+$radius-sm: 0.75rem;
+$radius-md: 1rem;
+$radius-lg: 1.25rem;
+$radius-xl: 1.5rem;
+$radius-pill: 999px;
+
+// Fluid spacing: one scale for padding, margins and gaps
+$space-1: clamp(0.25rem, 0.2rem + 0.2vw, 0.375rem);
+$space-2: clamp(0.375rem, 0.3rem + 0.3vw, 0.5rem);
+$space-3: clamp(0.5rem, 0.4rem + 0.4vw, 0.75rem);
+$space-4: clamp(0.75rem, 0.6rem + 0.6vw, 1rem);
+$space-5: clamp(1rem, 0.8rem + 0.9vw, 1.5rem);
+$space-6: clamp(1.25rem, 0.9rem + 1.4vw, 2rem);
+$space-7: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+$space-page: clamp(1rem, 0.4rem + 3vw, 3rem);
+$card-padding: clamp(1rem, 0.7rem + 1.5vw, 1.75rem);
+
+// Layout
+$container: 72rem;
+$scroll-offset: 1.25rem;
+
+// Breakpoints: use through below() / above() only
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Typography
+$font-heading: 'Unbounded Variable', 'Onest Variable', system-ui, sans-serif;
+$font-body: 'Onest Variable', system-ui, sans-serif;
+$font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+$font-size-label: clamp(0.6875rem, 0.65rem + 0.1vw, 0.75rem);
+$font-size-xs: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+$font-size-sm: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+$font-size-md: clamp(0.875rem, 0.84rem + 0.2vw, 0.9375rem);
+$font-size-lg: clamp(1rem, 0.95rem + 0.3vw, 1.0625rem);
+$font-size-title: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
+$font-size-display: clamp(1.875rem, 1.2rem + 3.2vw, 3.25rem);
+$font-size-clock: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Motion
+$ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
