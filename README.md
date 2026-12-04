@@ -1,59 +1,39 @@
-# PortfolioWeb
+# Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Single-page portfolio built with Angular 22 (standalone, zoneless, signals) and prerendered to static files.
 
-## Development server
+## Scripts
 
-To start a local development server, run:
+| Command                | Purpose                                                          |
+| ---------------------- | ---------------------------------------------------------------- |
+| `npm start`            | Dev server on `:4200`, proxies `/api` to `http://localhost:3000` |
+| `npm run build`        | Production build and prerender into `dist/portfolio-web/browser` |
+| `npm test`             | Unit tests once (Vitest)                                         |
+| `npm run test:watch`   | Unit tests in watch mode                                         |
+| `npm run lint`         | ESLint, including the layer boundaries                           |
+| `npm run stylelint`    | Stylelint (BEM names, colors only in `_theme.scss`)              |
+| `npm run format`       | Prettier write                                                   |
+| `npm run format:check` | Prettier check                                                   |
 
-```bash
-ng serve
+## Structure
+
+```
+src/app/
+  layout/            header, footer, ambient background
+  shared/ui/         avatar, button, card, tag
+  shared/services/   clock
+  features/home/     pages, components, services, constants, models
+src/styles/          _theme (tokens), _mixins, reset, _layout
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Dependencies point one way: `features` to `layout` to `shared`.
 
-## Code scaffolding
+## CV download
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+The Contact section calls `GET /api/cv`. The backend must answer with `Content-Type: application/pdf`; the browser saves it as `Mykhailo_Kopylets_CV.pdf`. Any other content type, an error or a 15 s timeout shows an error message. The button is locked while the request runs and for 3 s afterwards. Rate limiting is the backend's job.
 
-```bash
-ng generate component component-name
-```
+In development `proxy.conf.json` forwards `/api` to `http://localhost:3000`. In production serve `/api` from the same origin or change `apiUrl` in `src/environments/environment.ts`.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Deploy
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+`npm run build` writes a static site to `dist/portfolio-web/browser`. Upload that folder to any static host. Auto-CSP is not enabled because Angular does not allow it together with prerendering.
