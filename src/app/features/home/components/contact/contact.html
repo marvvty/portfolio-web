@@ -1,0 +1,34 @@
+<div class="contact__text">
+  <h2 class="contact__title" id="contact-title">Let's talk</h2>
+  <p class="contact__lead">Write me an email or grab my CV.</p>
+  <a class="contact__email" [href]="'mailto:' + links.email">{{
+    links.email
+  }}</a>
+  @if (cv.failed()) {
+    <p class="contact__error" role="alert">
+      Couldn't download the CV. Please try again in a moment.
+    </p>
+  }
+</div>
+<div class="contact__actions">
+  <pw-button label="Write an email" [href]="'mailto:' + links.email" />
+  <pw-button
+    variant="outline"
+    [label]="cv.loading() ? 'Preparing CV…' : 'Download CV'"
+    [disabled]="cv.busy()"
+    [loading]="cv.loading()"
+    (pressed)="cv.download()"
+  />
+  <pw-button
+    variant="outline"
+    label="LinkedIn"
+    [href]="links.linkedin"
+    [external]="true"
+  />
+  <pw-button
+    variant="outline"
+    label="GitHub"
+    [href]="links.github"
+    [external]="true"
+  />
+</div>

@@ -1,0 +1,63 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-5;
+  padding: $card-padding;
+  border: 1px solid rgba($white, 0.12);
+  border-radius: $radius-lg;
+  background:
+    linear-gradient(135deg, rgba($red, 0.18), rgba($accent-deep, 0.18)),
+    $surface;
+  scroll-margin-top: $scroll-offset;
+}
+
+.contact {
+  &__text {
+    display: flex;
+    flex: 1 1 16rem;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__title {
+    @include card-heading;
+
+    font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
+  }
+
+  &__lead {
+    font-size: $font-size-md;
+    color: $text-soft;
+  }
+
+  &__email {
+    align-self: flex-start;
+    border-radius: 0.25rem;
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    color: $accent-soft;
+
+    @include focus-ring;
+
+    &:hover {
+      color: $white;
+    }
+  }
+
+  &__error {
+    margin-top: $space-2;
+    font-size: $font-size-sm;
+    color: $error;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+  }
+}

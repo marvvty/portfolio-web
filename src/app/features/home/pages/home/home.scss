@@ -1,0 +1,39 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.home {
+  &__intro,
+  &__work {
+    display: grid;
+    gap: $space-5;
+    grid-template-columns: minmax(0, 1fr);
+
+    @include above(lg) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+  }
+
+  &__work {
+    align-items: start;
+  }
+
+  &__aside {
+    display: grid;
+    gap: $space-5;
+    grid-template-columns: minmax(0, 1fr);
+
+    @include above(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include above(lg) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
