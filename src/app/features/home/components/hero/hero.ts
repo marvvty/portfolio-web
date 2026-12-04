@@ -8,7 +8,7 @@ import { Card } from '@shared/ui/card/card';
 import { Tag } from '@shared/ui/tag/tag';
 
 @Component({
-  selector: 'mk-hero',
+  selector: 'pw-hero',
   imports: [Avatar, Card, Tag],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',

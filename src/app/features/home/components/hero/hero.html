@@ -1,16 +1,21 @@
-<mk-card class="hero" tone="violet">
+<pw-card class="hero">
   <div class="hero__head">
-    <mk-avatar [initials]="profile.initials" [label]="profile.name" />
+    <pw-avatar [initials]="profile.initials" [label]="profile.name" />
     <div class="hero__identity">
       <p class="hero__handle">{{ profile.handle }}</p>
       <h1 class="hero__title" id="hero-title">{{ profile.name }}</h1>
-      <p class="hero__role">{{ profile.role }}</p>
+      <p class="hero__role">Frontend Developer (Angular / React)</p>
       <ul class="hero__tags">
         @for (tag of tags; track tag.label) {
-          <li><mk-tag [label]="tag.label" [tone]="tag.tone" /></li>
+          <li><pw-tag [label]="tag.label" [tone]="tag.tone" /></li>
         }
       </ul>
     </div>
   </div>
-  <p class="hero__summary">{{ profile.summary }}</p>
-</mk-card>
+  <p class="hero__summary">
+    Frontend developer with {{ profile.experience }} of commercial experience in
+    Angular and React. I build real-time interfaces over WebSockets and MQTT and
+    work beyond the frontend: I built a NestJS notification microservice with
+    Kafka and currently develop a Java Spring Boot service.
+  </p>
+</pw-card>

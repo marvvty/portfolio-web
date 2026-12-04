@@ -28,13 +28,5 @@ export interface Highlight {
   id: string;
   title: string;
   description: string;
-  preview: string;
-  tech: string;
-}
-
-export interface ValueCard {
-  id: string;
-  title: string;
-  tone: Tone;
-  points: string[];
+  tech: string[];
 }

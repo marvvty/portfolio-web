@@ -5,13 +5,12 @@ import { clockParts } from '@shared/services/clock.utils';
 import { Card } from '@shared/ui/card/card';
 
 @Component({
-  selector: 'mk-local-time',
+  selector: 'pw-local-time',
   imports: [Card],
   templateUrl: './local-time.html',
   styleUrl: './local-time.scss',
 })
 export class LocalTime {
-  protected readonly location = PROFILE.location;
   private readonly clock = inject(Clock);
 
   protected readonly parts = computed(() => {

@@ -1,10 +1,16 @@
-@for (card of cards; track card.id) {
-  <mk-card [tone]="card.tone">
-    <h2 class="values__title">{{ card.title }}</h2>
-    <ul class="values__list">
-      @for (point of card.points; track point) {
-        <li>{{ point }}</li>
-      }
-    </ul>
-  </mk-card>
-}
+<pw-card>
+  <h2 class="values__title">Product teams</h2>
+  <ul class="values__list">
+    <li>Real-time chat between clients and designers</li>
+    <li>Order flow with multi-step forms, search and filtering</li>
+    <li>Secure login and session handling</li>
+  </ul>
+</pw-card>
+<pw-card>
+  <h2 class="values__title">Beyond the frontend</h2>
+  <ul class="values__list">
+    <li>NestJS and Kafka notification service</li>
+    <li>Java Spring Boot service development</li>
+    <li>API contracts and code review with the backend team</li>
+  </ul>
+</pw-card>
