@@ -1,0 +1,16 @@
+<h2 class="highlights__title" id="highlights-title">Highlights</h2>
+<ul class="highlights__list">
+  @for (item of items; track item.id) {
+    <li class="highlights__item">
+      <pw-card class="highlights__card">
+        <h3 class="highlights__name">{{ item.title }}</h3>
+        <p class="highlights__text">{{ item.description }}</p>
+        <ul class="highlights__tech">
+          @for (tech of item.tech; track tech) {
+            <li><pw-tag [label]="tech" [mono]="true" /></li>
+          }
+        </ul>
+      </pw-card>
+    </li>
+  }
+</ul>

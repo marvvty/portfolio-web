@@ -1,0 +1,33 @@
+<pw-card>
+  <h2 class="skills__title">Skills</h2>
+  @for (group of groups; track group.id) {
+    <div class="skills__group">
+      <h3 class="skills__subtitle">
+        {{ group.title }}
+      </h3>
+      <ul class="skills__tags">
+        @for (item of group.items; track item) {
+          <li><pw-tag [label]="item" [mono]="true" /></li>
+        }
+      </ul>
+    </div>
+  }
+  <div class="skills__group">
+    <h3 class="skills__subtitle">Education</h3>
+    <p class="skills__text">BSc Computer Science</p>
+    <p class="skills__meta">
+      Cherkasy State Technological University · 2023 — present
+    </p>
+  </div>
+  <div class="skills__group">
+    <h3 class="skills__subtitle">Languages</h3>
+    <ul class="skills__languages">
+      @for (language of languages; track language.name) {
+        <li>
+          <span class="skills__text">{{ language.name }}</span>
+          <span class="skills__meta">{{ language.level }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</pw-card>

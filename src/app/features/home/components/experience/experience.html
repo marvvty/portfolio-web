@@ -1,0 +1,62 @@
+<pw-card>
+  <div class="experience__head">
+    <h2 class="experience__title" id="experience-title">
+      Experience · {{ duration }}
+    </h2>
+    <span class="experience__hint">Select a role to expand</span>
+  </div>
+  <ul class="experience__list">
+    @for (job of jobs; track job.id) {
+      <li class="experience__item">
+        <h3 class="experience__heading">
+          <button
+            class="experience__toggle"
+            type="button"
+            [attr.aria-expanded]="openId() === job.id"
+            [attr.aria-controls]="
+              openId() === job.id ? 'job-' + job.id + '-panel' : null
+            "
+            [attr.aria-labelledby]="'job-' + job.id + '-role'"
+            (click)="toggle(job.id)"
+          >
+            <span class="experience__badge" aria-hidden="true">{{
+              job.initials
+            }}</span>
+            <span class="experience__summary">
+              <span class="experience__role" [id]="'job-' + job.id + '-role'">
+                {{ job.role }} · {{ job.company }}
+              </span>
+              <span class="experience__period">
+                {{ job.start }} — {{ job.end ?? 'present' }} ·
+                {{ job.location }}
+              </span>
+              <span class="experience__blurb">{{ job.summary }}</span>
+            </span>
+            <span class="experience__sign" aria-hidden="true">{{
+              openId() === job.id ? '−' : '+'
+            }}</span>
+          </button>
+        </h3>
+        @if (openId() === job.id) {
+          <div
+            class="experience__panel"
+            role="region"
+            [id]="'job-' + job.id + '-panel'"
+            [attr.aria-labelledby]="'job-' + job.id + '-role'"
+          >
+            <ul class="experience__points">
+              @for (point of job.points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+            <ul class="experience__tech">
+              @for (tech of job.tech; track tech) {
+                <li><pw-tag [label]="tech" [mono]="true" /></li>
+              }
+            </ul>
+          </div>
+        }
+      </li>
+    }
+  </ul>
+</pw-card>

@@ -1,0 +1,62 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+}
+
+pw-card {
+  flex: 1;
+  gap: $space-5;
+}
+
+.skills {
+  &__title {
+    @include card-heading;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__subtitle {
+    @include mono-label;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    list-style: none;
+
+    > li {
+      min-width: 0;
+    }
+  }
+
+  &__text {
+    font-size: $font-size-md;
+    color: $text-soft;
+  }
+
+  &__meta {
+    font-size: $font-size-sm;
+    color: $text-subtle;
+  }
+
+  &__languages {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    list-style: none;
+
+    > li {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: $space-2;
+    }
+  }
+}
